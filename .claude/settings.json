@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(uv run tools/dev.py *)",
+      "PowerShell(uv run tools/dev.py *)",
+      "Bash(git status *)",
+      "PowerShell(git status *)",
+      "Bash(git diff *)",
+      "PowerShell(git diff *)",
+      "Bash(git log *)",
+      "PowerShell(git log *)",
+      "Bash(git show *)",
+      "PowerShell(git show *)",
+      "Bash(git branch)",
+      "PowerShell(git branch)",
+      "Bash(git branch --show-current)",
+      "PowerShell(git branch --show-current)",
+      "Bash(git branch -a)",
+      "PowerShell(git branch -a)",
+      "Bash(git branch -vv)",
+      "PowerShell(git branch -vv)",
+      "Bash(gh issue view *)",
+      "PowerShell(gh issue view *)",
+      "Bash(gh issue list *)",
+      "PowerShell(gh issue list *)",
+      "Bash(gh pr view *)",
+      "PowerShell(gh pr view *)",
+      "Bash(gh pr list *)",
+      "PowerShell(gh pr list *)",
+      "Bash(gh pr diff *)",
+      "PowerShell(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "PowerShell(gh pr checks *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git rebase *)",
+      "PowerShell(git rebase *)",
+      "Bash(gh pr create *)",
+      "PowerShell(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "PowerShell(gh pr merge *)",
+      "Bash(git lfs migrate *)",
+      "PowerShell(git lfs migrate *)",
+      "Bash(git * --output*)",
+      "PowerShell(git * --output*)",
+      "Edit(/project.godot)",
+      "Edit(/export_presets.cfg)",
+      "Edit(/.gitattributes)",
+      "Edit(/.gitignore)",
+      "Edit(/addons/**)",
+      "Edit(/.github/**)",
+      "Edit(**/*.import)"
+    ],
+    "deny": [
+      "Bash(git reset --hard *)",
+      "PowerShell(git reset --hard *)",
+      "Bash(git clean *)",
+      "PowerShell(git clean *)",
+      "Bash(git push --force*)",
+      "PowerShell(git push --force*)",
+      "Bash(git push * --force*)",
+      "PowerShell(git push * --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push -f*)",
+      "Bash(git push * -f*)",
+      "PowerShell(git push * -f*)",
+      "Bash(git push * +*)",
+      "PowerShell(git push * +*)",
+      "Bash(git checkout -- *)",
+      "PowerShell(git checkout -- *)",
+      "Bash(git checkout .)",
+      "PowerShell(git checkout .)",
+      "Edit(**/*.uid)",
+      "Read(**/export_credentials.cfg)",
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--quiet",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/session_start.py"
+            ],
+            "timeout": 300,
+            "statusMessage": "Loading 2d-game-split-platform context"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--quiet",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/check_gd.py"
+            ],
+            "timeout": 60,
+            "statusMessage": "Checking the edited file"
+          }
+        ]
+      }
+    ]
+  }
+}

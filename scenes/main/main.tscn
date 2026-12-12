@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/test_level/test_level.tscn" id="1_level"]
+
+[node name="Main" type="Node2D"]
+
+[node name="TestLevel" parent="." instance=ExtResource("1_level")]

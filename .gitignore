@@ -1,0 +1,33 @@
+# Godot 4+ caches and generated files
+.godot/
+/android/
+*.translation
+
+# Build output
+/build/
+
+# Claude Code: personal settings, personal memory, worktrees
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Generated per machine by tools/dev.py
+.godot-api/
+.agent-out/
+
+# Test reports
+/reports/
+
+# godot-ai updater backups
+addons/.godot_ai_update/
+
+# Python / tooling caches
+__pycache__/
+*.pyc
+
+# Editor and OS junk
+*.blend1
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

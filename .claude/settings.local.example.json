@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "GODOT": "C:/Users/YOUR-WINDOWS-USER/AppData/Local/Microsoft/WinGet/Links/godot_console.exe",
+    "UV_PYTHON_INSTALL_DIR": "C:/Users/YOUR-WINDOWS-USER/.uv-python",
+    "UV_CACHE_DIR": "C:/Users/YOUR-WINDOWS-USER/.uv-cache",
+    "GODOT_AI_DISABLE_TELEMETRY": "1"
+  }
+}
